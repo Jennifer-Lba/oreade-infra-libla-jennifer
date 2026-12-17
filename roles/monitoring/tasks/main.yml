@@ -1,0 +1,45 @@
+- name: Depot Zabbix 7.0
+  ansible.builtin.apt:
+    deb: https://repo.zabbix.com/zabbix/7.0/debian/pool/main/z/zabbix-release/zabbix-release_latest_7.0+debian12_all.deb
+  register: zbx_repo
+
+- name: Cache apt mis a jour si le depot vient d'etre ajoute
+  ansible.builtin.apt:
+    update_cache: true
+  when: zbx_repo.changed
+
+- name: Agent Zabbix 2 installe
+  ansible.builtin.apt:
+    name: zabbix-agent2
+    state: present
+
+- name: Agent relie au serveur adm
+  ansible.builtin.lineinfile:
+    path: /etc/zabbix/zabbix_agent2.conf
+    regexp: "^{{ item.key }}="
+    line: "{{ item.key }}={{ item.value }}"
+  loop:
+    - { key: Server, value: "{{ zabbix_server }}" }
+    - { key: ServerActive, value: "{{ zabbix_server }}" }
+    - { key: Hostname, value: "{{ inventory_hostname }}" }
+  notify: restart zabbix-agent2
+
+- name: Sondes du cluster (UserParameter)
+  ansible.builtin.template:
+    src: oreade-cluster.conf.j2
+    dest: /etc/zabbix/zabbix_agent2.d/oreade-cluster.conf
+    mode: "0644"
+  notify: restart zabbix-agent2
+
+- name: Droit sudo limite a crm_mon pour zabbix
+  ansible.builtin.copy:
+    content: "zabbix ALL=(root) NOPASSWD: /usr/sbin/crm_mon -1 --output-as=xml\n"
+    dest: /etc/sudoers.d/zabbix-cluster
+    mode: "0440"
+    validate: /usr/sbin/visudo -cf %s
+
+- name: Agent demarre et active au boot
+  ansible.builtin.service:
+    name: zabbix-agent2
+    state: started
+    enabled: true
