@@ -1,0 +1,5 @@
+2026-12-17 17:40:00 | ops | TEST | test manuel
+2026-12-17 21:32:23 | ops | Problem: VIP indisponible : OreadeTrack injoignable | High sur Zabbix server - debut 2026.12.17 21:32:23
+2026-12-17 21:32:28 | ops | Problem: Split-brain suspecte : VIP sur 0 ou 2 noeuds | Disaster sur n1 - debut 2026.12.17 21:32:28
+2026-12-17 21:33:50 | ops | Resolved in 1m 27s: VIP indisponible : OreadeTrack injoignable | Resolu sur Zabbix server - fin 2026.12.17 21:33:50
+2026-12-17 21:33:58 | ops | Resolved in 1m 30s: Split-brain suspecte : VIP sur 0 ou 2 noeuds | Resolu sur n1 - fin 2026.12.17 21:33:58
