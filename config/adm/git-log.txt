@@ -1,0 +1,5 @@
+$ git log --oneline
+1e8eb4a Projet J4 : supervision Zabbix, controle, runbook et captures
+7fa32a2 Role monitoring : agent Zabbix 2 et sondes cluster.vip.local / cluster.nodes.online
+4585eb1 OreadeTrack 1.1 - rolling update
+9e2b348 Role web Oreade - etat de reference v1.0
